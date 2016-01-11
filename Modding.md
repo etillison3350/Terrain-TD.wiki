@@ -1,0 +1,61 @@
+In addition to being open source, Terrain TD has a modding system to enable the simple creation of Towers, Enemies, Obstacles, Worlds, and Levels, which is based on the prototype system from [Factorio](http://www.factorio.com).
+
+#Game Objects
+Game objects are objects that are displayed during the game. This consists of Towers, Enemies, Obstacles, and Projectiles, although they are not directly created in mods as a game object.
+
+Game objects are created in `.proto` files (short for prototype). Each file contains a JSON array of game objects. Each game object itself is a JSON object, which must contain the key `"type"`, which must correspond to one of the three strings `"tower"`, `"enemy"`, or `"obstacle"`, which specifies the type of object it is, and the other keys that can be used in it.
+
+##Towers
+
+###`id`
+String
+
+All towers must have the key `"id"`. The value should correspond to an entry in a .lang file specifying the display name of the tower.
+
+*Note*: Duplicate IDs can result in incorrect display names. It is recommended that the mod name or some other unique identifier be used in the ID to ensure uniqueness.
+
+###`cost`
+Integer
+
+The amount of money required to purchase the tower.
+
+###`collision`
+Array or Object
+
+The collision box of the tower. Can be expressed as an array:
+
+    [width, height]
+
+or as an object:
+
+    {"width": width, "height": height}
+
+###`terrain`
+Array
+
+A list of terrain types that this tower can be placed on.
+
+###`on-hill`
+Boolean
+
+Whether or not this tower's collision box can cover multiple elevations.
+
+###`rotate`
+Boolean
+
+Whether or not the tower rotates.
+
+###`image`
+Image
+
+The image for this tower (in the game).
+
+###`icon`
+Image
+
+The icon on the button to buy the tower.
+
+###`projectiles`
+Array
+
+An array of the projectiles that this tower shoots.
