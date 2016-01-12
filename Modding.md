@@ -1,7 +1,7 @@
 In addition to being open source, Terrain TD has a modding system to enable the simple creation of Towers, Enemies, Obstacles, Worlds, and Levels, which is based on the prototype system from [Factorio](http://www.factorio.com).
 
 #Game Objects
-Game objects are objects that are displayed during the game. This consists of Towers, Enemies, Obstacles, and Projectiles, although they are not directly created in mods as a game object.
+Game objects are objects that are displayed during the game. This consists of [[Towers]], [[Enemies]], [[Obstacles]], and [[Projectiles]], although they are not directly created in mods as a game object.
 
 Game objects are created in `.proto` files (short for prototype). Each file contains a JSON array of game objects. Each game object itself is a JSON object, which must contain the key `"type"`, which must correspond to one of the three strings `"tower"`, `"enemy"`, or `"obstacle"`, which specifies the type of object it is, and the other keys that can be used in it.
 
@@ -35,7 +35,7 @@ or as an object:
 ###`terrain`
 Array
 
-A list of terrain types that this tower can be placed on.
+A list of [[Terrain]] types that this tower can be placed on.
 
 ###`on-hill`
 Boolean
