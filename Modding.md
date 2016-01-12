@@ -67,6 +67,7 @@ Decimal Array
 The enemy's speed, in tiles per second, for each terrain type. Arrays with one value have the same speed for all terrains. Arrays with two values correspond to the general terrains `land` and `water` respectively.
         
 Can also be expressed in key-value pairs:
+
     {
         grass = 1,
         stone = 2,
@@ -84,6 +85,7 @@ These values will be taken into account while pathfinding.
 Decimal Array
 
 The speed multiplier for moving up and down a slope, respectively. Can also be expressed as key-value pairs:
+
     {
         up = 0.5,
         down = 1.4
