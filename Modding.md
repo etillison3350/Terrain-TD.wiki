@@ -1,4 +1,4 @@
-In addition to being open source, Terrain TD has a modding system to enable the simple creation of Towers, Enemies, Obstacles, Worlds, and Levels, which is based on the prototype system from [Factorio](http://www.factorio.com).
+In addition to being open source, Terrain TD has a modding system to enable the simple creation of [[Towers]], [[Enemies]], [[Obstacles]], [[Worlds]], and [[Levels]], which is based on the prototype system from [Factorio](http://www.factorio.com).
 
 #Game Objects
 Game objects are objects that are displayed during the game. This consists of [[Towers]], [[Enemies]], [[Obstacles]], and [[Projectiles]], although they are not directly created in mods as a game object.
