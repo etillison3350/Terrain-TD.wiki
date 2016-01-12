@@ -58,3 +58,65 @@ The icon on the button to buy the tower.
 Array
 
 An array of the projectiles that this tower shoots.
+
+##Enemies
+
+###`speed`
+Decimal Array
+
+The enemy's speed, in tiles per second, for each terrain type. Arrays with one value have the same speed for all terrains. Arrays with two values correspond to the general terrains `land` and `water` respectively.
+        
+Can also be expressed in key-value pairs:
+    {
+        grass = 1,
+        stone = 2,
+        sand = 3,
+        marshlands = 4,
+        snow = 5,
+        frozen_water = 0.1,
+        shallow_water = 0.05,
+        deep_water = 0.001,
+    }
+        
+These values will be taken into account while pathfinding.
+
+###`vertical-speed`
+Decimal Array
+
+The speed multiplier for moving up and down a slope, respectively. Can also be expressed as key-value pairs:
+    {
+        up = 0.5,
+        down = 1.4
+    }
+        
+These values will be taken into account when pathfinding.
+
+###`health`
+Decimal
+
+The enemy's maximum health.
+
+###`damage`
+Decimal
+
+The amount of damage that is done to the player if this enemy reaches the goal.
+
+###`reward`
+Integer
+
+The amount of money that is given to the player when this enemy is destroyed.
+
+###`image`
+Image
+
+The image for this enemy (in the game).
+
+###`death`
+Image
+
+The image for this enemy after it dies.
+
+###`projectiles`
+Projectile Array
+
+An array of the projectiles that this enemy shoots. Note that these projectiles still target enemies (not towers) and are intended for use for healing.
