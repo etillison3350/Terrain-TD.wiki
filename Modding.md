@@ -112,3 +112,49 @@ Array
 An array of the projectiles that this enemy shoots.
 
 _Note_: these projectiles still target enemies (not towers) and are intended for use for healing.
+
+##Obstacles
+
+###`id`
+String
+
+All obstacles must have the key `id`. The value should correspond to an entry in a .lang file specifying the display name of the obstacle.
+
+*Note*: Duplicate IDs can result in incorrect display names. It is recommended that the mod name or some other unique identifier be used in the ID to ensure uniqueness.
+###`collision`
+ 
+Array or Object
+
+The collision box of the obstacle. Can be expressed as
+
+    [width, height]
+
+or
+
+    {width = width, height = height}
+
+###`cost`
+ 
+Integer
+        
+The amount of money spent to purchase the obstacle. If `cost` &le; `0`, this obstacle cannot be purchased.
+###`remove-cost`
+ 
+Integer
+        
+The amount of money spent (or given back, if negative) to remove the obstacle.
+###`spawn-rate`
+ 
+Decimal
+        
+The probability that a given square has this obstacle (from 0 to 1).
+###`image`
+ 
+Image
+        
+The image for this obstacle (in the game).
+###`icon`
+ 
+Image
+        
+The icon on the button to buy the obstacle (if it can be bought).
