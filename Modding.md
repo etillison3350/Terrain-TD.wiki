@@ -62,41 +62,29 @@ An array of the projectiles that this tower shoots.
 ##Enemies
 
 ###`speed`
-Decimal Array
+Array or Object
 
 The enemy's speed, in tiles per second, for each terrain type. Arrays with one value have the same speed for all terrains. Arrays with two values correspond to the general terrains `land` and `water` respectively.
-        
-Can also be expressed in key-value pairs:
 
-    {
-        grass = 1,
-        stone = 2,
-        sand = 3,
-        marshlands = 4,
-        snow = 5,
-        frozen_water = 0.1,
-        shallow_water = 0.05,
-        deep_water = 0.001,
-    }
+Can also be expressed as an object:
+
+    {"grass": 1, "stone": 1.5, "sand": 0.8, "marshlands": 0.7, "snow": 0.65, "water": 0}
         
 These values will be taken into account while pathfinding.
 
 ###`vertical-speed`
-Decimal Array
+Array
 
-The speed multiplier for moving up and down a slope, respectively. Can also be expressed as key-value pairs:
+The speed multiplier for moving up and down a slope, respectively. Can also be expressed as an object:
 
-    {
-        up = 0.5,
-        down = 1.4
-    }
+    {"up": 0.5, "down": 1.4}
         
 These values will be taken into account when pathfinding.
 
 ###`health`
 Decimal
 
-The enemy's maximum health.
+The enemy's maximum/starting health.
 
 ###`damage`
 Decimal
@@ -119,6 +107,8 @@ Image
 The image for this enemy after it dies.
 
 ###`projectiles`
-Projectile Array
+Array
 
-An array of the projectiles that this enemy shoots. Note that these projectiles still target enemies (not towers) and are intended for use for healing.
+An array of the projectiles that this enemy shoots.
+
+_Note_: these projectiles still target enemies (not towers) and are intended for use for healing.
