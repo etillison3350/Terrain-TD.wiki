@@ -5,7 +5,7 @@ Game objects are objects that are displayed during the game. This consists of To
 
 Game objects are created in `.proto` files (short for prototype). Each file contains a JSON array of game objects. Each game object itself is a JSON object, which must contain the key `"type"`, which must correspond to one of the three strings `"tower"`, `"enemy"`, or `"obstacle"`, which specifies the type of object it is, and the other keys that can be used in it.
 
-*Note*: JSON used is, for the most part, standard JSON. A notable exception is that only quotes `"` and backslashes `\` can be excaped, and any other escaped character behaves as if it was not escaped (i.e. `\n`, `\t`, etc. represent `n`, `t`, etc.).
+*Note*: JSON used is, for the most part, standard JSON. A notable exception is that only quotes `"` and backslashes `\` can be escaped, and any other escaped character behaves as if it was not escaped (i.e. `\n`, `\t`, etc. represent `n`, `t`, etc.).
 
 ##Towers
 
