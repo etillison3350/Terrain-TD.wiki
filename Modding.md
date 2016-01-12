@@ -158,3 +158,69 @@ The image for this obstacle (in the game).
 Image
         
 The icon on the button to buy the obstacle (if it can be bought).
+
+##Worlds
+
+###`id`
+String
+
+All worlds must have the key `id`. The value should correspond to an entry in a .lang file specifying the display name of the world.
+
+*Note*: Duplicate IDs can result in incorrect display names. It is recommended that the mod name or some other unique identifier be used in the ID to ensure uniqueness.
+###`collision`
+
+###`goal`
+Array or Object
+
+The position of the goal of the level. Expressed as either
+
+    [x, y, top]
+
+or 
+
+    {"x": x, "y": y, "top": top}
+
+where `x` and `y` are integers representing the location of the goal (with the top left tile being `0, 0`), and `top` is a boolean specifying whether the goal is on the top or the left side of the specified square.
+
+###`spawnpoints`
+Array or Object
+
+An array consisting of four arrays with the x coordinates of the spawnpoints on the top and bottom of the map, and the y coordinates of those on the sides, in the order `top`, `left`, `bottom`, `right`. Example:
+
+    [
+        [0, 4],
+        [1, 3],
+        [0, 1, 2, 3, 4],
+        []
+    ]
+
+will spawn enemies at `x = 0` and `x = 4` on the top of the map, `y = 1` and `y = 3` on the left, etc.
+
+Can also be expressed as an object:
+
+    {
+        "top": [0, 4],
+        "left": [1, 3],
+        "bottom": [0, 1, 2, 3, 4]
+    }
+
+###`terrain`
+Array
+
+An array of arrays representing the [[Terrain]] of each square. Each array in `terrain` represents a row (one y coordinate), and each value represents the square (or x-coordinate) at that y-coordinate. Each value is an integer, which represent:
+
+1. `"grass"`
+2. `"stone"`
+3. `"sand"`
+4. `"marshlands"`
+5. `"snow"`
+6. `"frozen_water"`
+7. `"shallow_water"`
+8. `"deep_water"`
+
+The number of arrays determines the height of the world, and the number of numbers in the first array determines the width of the level. Subsequent rows that are shorter than the first have Deep Water appended at the end until the lengths are equal.
+
+###`elevations`
+Array
+
+An array of arrays representing the elevation of each square. Each array in `elevations` represents a row (one y coordinate), and each value represents the square (or x-coordinate) at that y-coordinate. Each value is an integer. Missing values are given an elevation of `0`.
