@@ -159,6 +159,135 @@ Image
         
 The icon on the button to buy the obstacle (if it can be bought).
 
+##Projectiles
+
+###`delivery`
+Delivery Type
+
+How the projectile deals damage. Delivery types can be `single_target`, `area`, `line`, or `sector`.
+
+Single target: hits one target, and one target only. If follow: Any enemies that the projectile goes over are unaffected. If not follow, hits the first enemy that it touches.
+
+Area: hits all targets in its radius.
+
+Line: hits all targets on the line between the shooter and its target.
+
+Sector: hits all targets between the target and the arc given by angle (i.e. in the shape of a slice of pie).
+
+###`explosion-radius`
+Decimal
+
+(For `"delivery": "single_target"` only) the distance from the target in which to apply damage to other enemies on contact. `0` means doesn't explode.
+
+###`speed`
+Decimal
+
+The speed at which the projectile travels (in tiles/s).
+
+###`damage`
+Array or Object
+
+The damage that this projectile does at minimum (0) and maximum distance (max-dist) from the shooter respectively. Damage changes linearly between the two values.
+
+Can also be expressed as an object :
+
+        {"near": 10, "far": 5}
+
+###`rate`
+Decimal
+
+The rate at which this projectile is fired, in rounds per second.
+
+###`follow`
+Boolean
+
+Whether or not the projectile follows the target (i.e. is guaranteed to hit).
+
+###`max-dist`
+Decimal
+
+The maximum distance that the projectile can travel away from the shooter. Can be `inf` for infinity.
+
+Note: using `inf` for delivery types other than `single_target` will result in many projectiles infinitely expanding over the map and significantly reducing frame rates (from rendering so many images). Avoid using `inf` for other `delivery` types.
+
+###`max-dist`
+Decimal
+
+The maximum distance that an enemy must be from the shooter for this projectile to be fired.
+
+###`angle`
+Decimal
+
+For `"delivery": "sector"`, the measure of central angle of the arc that damage is applied in, in radians. Values ending in "`pi`" will be multiplied by &pi;
+
+###`rotation`
+Decimal
+
+The direction at which the projectile is fired, in radians. Values ending in "`pi`" will be multiplied by &pi;
+
+###`abs-rotation`
+Boolean
+
+Whether or not rotation is absolute (not relative to the tower's rotation).
+
+E.g. if rotation is zero, and `abs-rotation` is true, the projectile will always be shot to the right.
+
+###`dying-fade-time`
+Decimal
+
+The amount of time, in seconds, that the projectile takes to disappear after it has hit its target/reached its max range.
+
+###`dying-fade`
+Boolean
+
+Whether or not the projectile('s explosion) fades out after it has hit its target/reached its max range. If `dying-fade` is `false`, the projectile will instantly disappear.
+
+###`damage-fade`
+Boolean
+
+Whether or not the projectile fades based on the damage that it would do at that point, e.g. if damage is `[22.5, 0]`, the projectile will be fully opaque when it is shot, half opaque halfway to its max-dist, and completely transparent at `max-dist` (showing that it does 0 damage).
+
+###`image`
+Image
+
+The projectile's image. If `delivery` is `line`, `area`, or `sector`, the width and x offset have no effect. If `delivery` is `area` or `sector`, the height and y offset also have no effect.
+
+###`explosion`
+Image
+
+(For `"delivery": "single_target"` only) the image of the projectile after it hits its target.
+
+###`effects`
+Array
+
+An array of the effects that will be applied to damaged enemies.
+
+##Effects
+
+###`effect-type`
+Effect Type
+
+The type of the effect. Can be:
+        
+    "fire"
+    "paralysis"
+    "slowness"
+    "weakness"
+    "bluntness"
+    "frost"
+    "poison"
+    "bleed"
+        
+
+###`duration`
+Decimal
+
+The amount of time this effect lasts for, in seconds.
+
+###`level`
+Decimal
+
+The level of this effect. 0 generally means "has no effect", and 10 is generally a maximum, although values above 10 are allowed.
 ##Worlds
 
 ###`id`
