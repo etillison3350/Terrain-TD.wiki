@@ -112,12 +112,6 @@ _Note_: these projectiles still target enemies (not towers) and are intended for
 
 ##Obstacles
 
-###`id`
-String
-
-All obstacles must have the key `id`. The value should correspond to an entry in a .lang file specifying the display name of the obstacle.
-
-*Note*: Duplicate IDs can result in incorrect display names. It is recommended that the mod name or some other unique identifier be used in the ID to ensure uniqueness.
 ###`collision`
  
 Array or Object
@@ -287,13 +281,6 @@ Decimal
 The level of this effect. 0 generally means "has no effect", and 10 is generally a maximum, although values above 10 are allowed.
 ##Worlds
 
-###`id`
-String
-
-All worlds must have the key `id`. The value should correspond to an entry in a .lang file specifying the display name of the world.
-
-*Note*: Duplicate IDs can result in incorrect display names. It is recommended that the mod name or some other unique identifier be used in the ID to ensure uniqueness.
-
 ###`goal`
 Array or Object
 
@@ -351,11 +338,6 @@ Array
 An array of arrays representing the elevation of each square. Each array in `elevations` represents a row (one y coordinate), and each value represents the square (or x-coordinate) at that y-coordinate. Each value is an integer. Missing values are given an elevation of `0`.
 
 ##Levels
-
-###`id`
-String
-
-All levels must have the key `id`. The value should correspond to an entry in a .lang file specifying the display name of the level.
 
 ###`health`
 Decimal
