@@ -2,16 +2,13 @@ In addition to being open source, Terrain TD has a modding system to enable the 
 
 Objects are created in `.proto` files (short for prototype). Each file contains a JSON array of objects. Each game object itself is a JSON object, which must contain the key `"type"`, which must correspond to one of the five strings `"tower"`, `"enemy"`, `"obstacle"`, `"world"`, or `"level"`, which specifies the type of object it is, and the other keys that can be used in it.
 
+All objects also must have the key `id`. The value should correspond to an entry in a `.lang` file specifying the display name of the object.
+
+*Note*: Duplicate IDs can result in incorrect display names. It is recommended that the mod name or some other unique identifier be used in the ID to ensure uniqueness.
+
 *Note*: JSON used is, for the most part, standard JSON. A notable exception is that only quotes `"` and backslashes `\` can be escaped, and any other escaped character behaves as if it was not escaped (i.e. `\n`, `\t`, etc. represent `n`, `t`, etc.).
 
 ##Towers
-
-###`id`
-String
-
-All towers must have the key `"id"`. The value should correspond to an entry in a .lang file specifying the display name of the tower.
-
-*Note*: Duplicate IDs can result in incorrect display names. It is recommended that the mod name or some other unique identifier be used in the ID to ensure uniqueness.
 
 ###`cost`
 Integer
@@ -69,7 +66,7 @@ The enemy's speed, in tiles per second, for each terrain type. Arrays with one v
 Can also be expressed as an object:
 
     {"grass": 1, "stone": 1.5, "sand": 0.8, "marshlands": 0.7, "snow": 0.65, "water": 0}
-        
+
 These values will be taken into account while pathfinding.
 
 ###`vertical-speed`
@@ -189,9 +186,9 @@ Array or Object
 
 The damage that this projectile does at minimum (0) and maximum distance (max-dist) from the shooter respectively. Damage changes linearly between the two values.
 
-Can also be expressed as an object :
+Can also be expressed as an object:
 
-        {"near": 10, "far": 5}
+    {"near": 10, "far": 5}
 
 ###`rate`
 Decimal
@@ -296,7 +293,6 @@ String
 All worlds must have the key `id`. The value should correspond to an entry in a .lang file specifying the display name of the world.
 
 *Note*: Duplicate IDs can result in incorrect display names. It is recommended that the mod name or some other unique identifier be used in the ID to ensure uniqueness.
-###`collision`
 
 ###`goal`
 Array or Object
@@ -353,3 +349,30 @@ The number of arrays determines the height of the world, and the number of numbe
 Array
 
 An array of arrays representing the elevation of each square. Each array in `elevations` represents a row (one y coordinate), and each value represents the square (or x-coordinate) at that y-coordinate. Each value is an integer. Missing values are given an elevation of `0`.
+
+##Levels
+
+###`id`
+String
+
+All levels must have the key `id`. The value should correspond to an entry in a .lang file specifying the display name of the level.
+
+###`health`
+Decimal
+
+The player's starting/maximum health.
+
+###`enemies`
+Array
+
+An array of enemies that will be spawned in this level.
+
+Each enemy can be expressed as
+
+    [type, delay, count]
+
+or
+
+    {"type": type, "delay": delay, "count": count}
+
+where `type` is a string containing the `id` of the enemy, `delay` is a decimal representing the amount of time before the subsequent enemy spawns, and `count` is an optional integer representing the number of times this element repeats, which defaults to 1.
