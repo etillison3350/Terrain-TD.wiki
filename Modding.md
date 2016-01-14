@@ -344,6 +344,11 @@ Decimal
 
 The player's starting/maximum health.
 
+###`money`
+Integer
+
+The amount of money given to the player at the start of this level.
+
 ###`enemies`
 Array
 
