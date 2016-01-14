@@ -357,4 +357,4 @@ or
 
     {"type": type, "delay": delay, "count": count}
 
-where `type` is a string containing the `id` of the enemy, `delay` is a decimal representing the amount of time, in seconds, before the subsequent enemy spawns, and `count` is an optional integer representing the number of times this element repeats, which defaults to 1.
+where `type` is a string containing the `id` of the enemy, `delay` is a decimal representing the amount of time, in seconds, before the enemy spawns, and `count` is an optional integer representing the number of times this element repeats, which defaults to 1.
