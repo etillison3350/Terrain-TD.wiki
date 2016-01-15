@@ -321,14 +321,14 @@ Array
 
 An array of arrays representing the [[Terrain]] of each square. Each array in `terrain` represents a row (one y coordinate), and each value represents the square (or x-coordinate) at that y-coordinate. Each value is an integer, which represent:
 
-0. `"grass"`
-1. `"stone"`
-2. `"sand"`
-3. `"marshlands"`
-4. `"snow"`
-5. `"frozen_water"`
-6. `"shallow_water"`
-7. `"deep_water"`
+`0 "grass"`
+`1 "stone"`
+`2 "sand"`
+`3 "marshlands"`
+`4 "snow"`
+`5 "frozen_water"`
+`6 "shallow_water"`
+`7 "deep_water"`
 
 The number of arrays determines the height of the world, and the number of numbers in the first array determines the width of the level. Subsequent rows that are shorter than the first have Deep Water appended at the end until the lengths are equal.
 
