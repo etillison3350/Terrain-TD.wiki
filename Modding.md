@@ -110,46 +110,6 @@ An array of the projectiles that this enemy shoots.
 
 _Note_: these projectiles still target enemies (not towers) and are intended for use for healing.
 
-##Obstacles
-
-###`collision`
- 
-Array or Object
-
-The collision box of the obstacle. Can be expressed as
-
-    [width, height]
-
-or
-
-    {width = width, height = height}
-
-###`cost`
- 
-Integer
-        
-The amount of money spent to purchase the obstacle. If `cost` &le; `0`, this obstacle cannot be purchased.
-###`remove-cost`
- 
-Integer
-        
-The amount of money spent (or given back, if negative) to remove the obstacle.
-###`spawn-rate`
- 
-Decimal
-        
-The probability that a given square has this obstacle (from 0 to 1).
-###`image`
- 
-Image
-        
-The image for this obstacle (in the game).
-###`icon`
- 
-Image
-        
-The icon on the button to buy the obstacle (if it can be bought).
-
 ##Projectiles
 
 ###`delivery`
@@ -279,6 +239,62 @@ The amount of time this effect lasts for, in seconds.
 Decimal
 
 The level of this effect. 0 generally means "has no effect", and 10 is generally a maximum, although values above 10 are allowed.
+
+##Obstacles
+
+###`collision`
+ 
+Array or Object
+
+The collision box of the obstacle. Can be expressed as
+
+    [width, height]
+
+or
+
+    {width = width, height = height}
+
+###`cost`
+ 
+Integer
+        
+The amount of money spent to purchase the obstacle. If `cost` &le; `0`, this obstacle cannot be purchased.
+###`remove-cost`
+ 
+Integer
+        
+The amount of money spent (or given back, if negative) to remove the obstacle.
+###`spawn-rate`
+ 
+Decimal
+        
+The probability that a given square has this obstacle (from 0 to 1).
+###`image`
+ 
+Image
+        
+The image for this obstacle (in the game).
+###`icon`
+ 
+Image
+        
+The icon on the button to buy the obstacle (if it can be bought).
+
+##Images
+
+###`src`
+String
+
+The file path of the image.
+
+###`width`
+
+###`height`
+
+###`x`
+
+###`y`
+
 ##Worlds
 
 ###`goal`
