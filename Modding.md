@@ -93,6 +93,15 @@ Integer
 
 The amount of money that is given to the player when this enemy is destroyed.
 
+###`health-bar`
+Object
+
+The health bar of the enemy. Expressed as 
+
+    {"width": width, "offset": offset}
+
+where `width` is the width of the bar in tiles, and `offset` is the vertical distance the bar is from the center of the enemy, also in tiles.
+
 ###`image`
 Image
 
