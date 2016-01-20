@@ -247,7 +247,7 @@ The amount of time this effect lasts for, in seconds.
 ###`level`
 Decimal
 
-The level of this effect. 0 generally means "has no effect", and 10 is generally a maximum, although values above 10 are allowed.
+The level of this effect. Values &le; 0 have no effect, and 10 is generally a maximum, although values above 10 are allowed.
 
 ##Obstacles
 
