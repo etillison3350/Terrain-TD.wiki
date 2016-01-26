@@ -168,12 +168,12 @@ Decimal
 
 The maximum distance that the projectile can travel away from the shooter. Can be `inf` for infinity.
 
-Note: using `inf` for delivery types other than `single_target` will result in many projectiles infinitely expanding over the map and significantly reducing frame rates (from rendering so many images). Avoid using `inf` for other `delivery` types.
+Note: using `inf` for delivery types other than `single_target` will result in projectiles that don't disappear, lowering frame rates. Avoid using `inf` for other `delivery` types.
 
-###`max-dist`
+###`offset`
 Decimal
 
-The maximum distance that an enemy must be from the shooter for this projectile to be fired.
+The starting distance from the shooter in the direction of the shooter's rotation.
 
 ###`angle`
 Decimal
