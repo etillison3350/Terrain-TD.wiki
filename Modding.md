@@ -362,22 +362,17 @@ Array
 
 An array of arrays representing the elevation of each square. Each array in `elevations` represents a row (one y coordinate), and each value represents the square (or x-coordinate) at that y-coordinate. Each value is an integer. Missing values are given an elevation of `0`.
 
-##Levels
+##Levels (Level sets)
 
 ###`health`
 Decimal
 
 The player's starting/maximum health.
 
-###`money`
-Integer
-
-The amount of money given to the player at the start of this level.
-
-###`enemies`
+###`levels`
 Array
 
-An array of enemies that will be spawned in this level.
+An array of the levels contained in this set. Each level is an object with the properties `money` and `enemies`, where `money` is an integer representing the amount of money given to the player at the start of the level, and enemies is an array of enemies that will be spawned in the level.
 
 Each enemy can be expressed as
 
