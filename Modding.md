@@ -207,6 +207,11 @@ Boolean
 
 Whether or not the projectile fades based on the damage that it would do at that point, e.g. if damage is `[22.5, 0]`, the projectile will be fully opaque when it is shot, half opaque halfway to its max-dist, and completely transparent at `max-dist` (showing that it does 0 damage).
 
+###`count`
+Integer
+
+An optional integer representing the amount of this projectile that are fired at the same time. `count` projectiles are fired from the tower, at angles starting at `rotation` and increasing by 2&pi; / `count`.
+
 ###`image`
 Image
 
