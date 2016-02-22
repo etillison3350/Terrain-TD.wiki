@@ -1,10 +1,10 @@
-In addition to being open source, Terrain TD has a modding system to enable the simple creation of [[Towers]], [[Enemies]], [[Obstacles]], [[Worlds]], and [[Levels]], which is based on the prototype system from [Factorio](http://www.factorio.com).
+In addition to being open source, Terrain TD has a modding system to enable the simple creation of [[Towers]], [[Enemies]], [[Instants]], [[Obstacles]], [[Worlds]], and [[Levels]], which is based on the prototype modding system from [Factorio](http://www.factorio.com).
 
-Objects are created in `.proto` files (short for prototype). Each file contains a JSON array of objects. Each game object itself is a JSON object, which must contain the key `"type"`, which must correspond to one of the five strings `"tower"`, `"enemy"`, `"obstacle"`, `"world"`, or `"level"`, which specifies the type of object it is, and the other keys that can be used in it.
+Objects are created in `.proto` files (short for prototype). Each file contains a JSON array of objects. Each game object itself is a JSON object, which must contain the key `"type"`, which must correspond to one of the five strings `"tower"`, `"enemy"`, `"instant"`, `"obstacle"`, `"world"`, or `"level"`, which specifies the type of object it is, and the other keys that can be used in it.
 
 All objects also must have the key `id`. The value should correspond to an entry in a `.lang` file specifying the display name of the object.
 
-*Note*: Duplicate IDs can result in incorrect display names. It is recommended that the mod name or some other unique identifier be used in the ID to ensure uniqueness.
+*Note*: Duplicate IDs can result in incorrect display names. It is recommended that the mod name and/or some other unique identifier be used in the ID to ensure uniqueness.
 
 *Note*: JSON used is, for the most part, standard JSON. A notable exception is that only quotes `"` and backslashes `\` can be escaped, and any other escaped character behaves as if it was not escaped (i.e. `\n`, `\t`, etc. represent `n`, `t`, etc.).
 
@@ -117,7 +117,18 @@ Array
 
 An array of the projectiles that this enemy shoots.
 
-_Note_: these projectiles still target enemies (not towers) and are intended for use for healing.
+*Note*: these projectiles still target enemies (not towers) and are intended for use for healing.
+
+##Instants (WIP)
+
+###`target`
+Instant Target Type
+
+What the instant fires at. Can be:
+
+`"enemy"` &ndash; Fires at nearby enemies.
+`"position"` or `"pos"` &ndash; Fires at random locations within a range
+`"rotation"` or `"rot"` &ndash;
 
 ##Projectiles
 
