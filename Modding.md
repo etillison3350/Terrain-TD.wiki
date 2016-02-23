@@ -119,7 +119,7 @@ An array of the projectiles that this enemy shoots.
 
 *Note*: these projectiles still target enemies (not towers) and are intended for use for healing.
 
-##Instants (WIP)
+##Instants
 
 ###`target`
 Instant Target Type
@@ -128,7 +128,45 @@ What the instant fires at. Can be:
 
 `"enemy"` &ndash; Fires at nearby enemies.
 `"position"` or `"pos"` &ndash; Fires at random locations within a range
-`"rotation"` or `"rot"` &ndash;
+`"rotation"` or `"rot"` &ndash; Fires in random directions. This is the same as `"position"` if the delivery type of the projectiles is not `single_target`.
+
+###`unique`
+Boolean
+
+If `target` is `enemy`, determines whether or not multiple projectiles can be fired at the same enemy in a single repetition of the instant. If `true`, each enemy will have no more than one projectile fired at it. Extra projectiles are discarded and not fired. The order in which the projectiles are fired in is the same order that they are listed in `projectiles`.
+
+If `target` is not `enemy`, this field has no effect.
+
+###`range`
+Decimal
+
+The range for finding target positions.
+
+###`spread`
+Decimal
+
+The range in which locations to fire the projectiles _from_ can be chosen.
+
+###`count`
+Integer
+
+The number of times this instant repeats
+
+###`repeat-delay`
+Decimal
+
+The amount of time, in seconds, between repetitions of the instant.
+
+###`icon`
+Image
+The icon on the button to buy the instant.
+
+###`projectiles`
+Array
+
+An array of the projectiles that this instant fires.
+
+The `rate` field is used only to determine the amount of time before the projectile is fired.
 
 ##Projectiles
 
@@ -231,7 +269,7 @@ The projectile's image. If `delivery` is `line`, `area`, or `sector`, the width 
 ###`explosion`
 Image
 
-(For `"delivery": "single_target"` only) the image of the projectile after it hits its target.
+The image of the projectile after it hits its target.
 
 ###`effects`
 Array
