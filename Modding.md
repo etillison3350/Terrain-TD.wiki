@@ -147,6 +147,16 @@ Decimal
 
 The range in which locations to fire the projectiles _from_ can be chosen.
 
+###`delay`
+Decimal
+
+The amount of time, in seconds that the instant waits before starting.
+
+###`sync`
+Boolean
+
+Whether or not all projectiles are fired at the same time. If `false`, projectiles are fired in the order that they appear in `projectiles`, and the delay between them is determined by the `rate` field in each. The first projectile has no delay before it is fired.
+
 ###`count`
 Integer
 
