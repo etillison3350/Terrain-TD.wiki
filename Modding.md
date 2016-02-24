@@ -126,9 +126,9 @@ Instant Target Type
 
 What the instant fires at. Can be:
 
-`"enemy"` &ndash; Fires at nearby enemies.
-`"position"` or `"pos"` &ndash; Fires at random locations within a range
-`"rotation"` or `"rot"` &ndash; Fires in random directions. This is the same as `"position"` if the delivery type of the projectiles is not `single_target`.
+* `"enemy"` &ndash; Fires at nearby enemies.
+* `"position"` or `"pos"` &ndash; Fires at random locations within a range
+* `"rotation"` or `"rot"` &ndash; Fires in random directions. This is the same as `"position"` if the delivery type of the projectiles is not `single_target`.
 
 ###`unique`
 Boolean
