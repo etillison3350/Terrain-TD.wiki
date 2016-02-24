@@ -150,7 +150,7 @@ The range in which locations to fire the projectiles _from_ can be chosen.
 ###`delay`
 Decimal
 
-The amount of time, in seconds that the instant waits before starting.
+The amount of time, in seconds, between the placement of the instant and the start of the first repetition.
 
 ###`sync`
 Boolean
