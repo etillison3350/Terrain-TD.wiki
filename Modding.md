@@ -121,6 +121,11 @@ An array of the projectiles that this enemy shoots.
 
 ##Instants
 
+###`cost`
+Integer
+
+The amount of money required to purchase the instant.
+
 ###`target`
 Instant Target Type
 
@@ -169,6 +174,7 @@ The amount of time, in seconds, between repetitions of the instant.
 
 ###`icon`
 Image
+
 The icon on the button to buy the instant.
 
 ###`projectiles`
