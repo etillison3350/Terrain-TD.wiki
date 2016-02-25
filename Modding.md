@@ -155,7 +155,7 @@ The range in which locations to fire the projectiles _from_ can be chosen.
 ###`individual`
 Boolean
 
-Whether or not calculations (such as damage and max distance) treat each projectile's firing point as the origin. If `false`, the location of the instant is used as the origin instead.
+Whether or not calculations (such as damage and max distance) treat each projectile's firing point as the origin. If `false`, the location of the instant is used as the origin instead. For projectiles with delivery types other than `single_target`, this field is disregarded and defaults to `true`.
 
 ###`delay`
 Decimal
