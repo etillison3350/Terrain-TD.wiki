@@ -1,8 +1,8 @@
-In addition to being open source, Terrain TD has a modding system to enable the simple creation of [[Towers]], [[Enemies]], [[Instants]], [[Obstacles]], [[Worlds]], and [[Levels]], which is based on the prototype modding system from [Factorio](http://www.factorio.com).
+In addition to being open source, Terrain TD has a modding system to enable the simple creation of [[Towers]], [[Enemies]], [[Instants]], [[Obstacles]], [[Worlds]], and [[Level Sets]], which is based on the prototype modding system from [Factorio](http://www.factorio.com).
 
 Objects are created in `.proto` files (short for prototype). Each file contains a JSON array of objects. Each game object itself is a JSON object, which must contain the key `"type"`, which must correspond to one of the five strings `"tower"`, `"enemy"`, `"instant"`, `"obstacle"`, `"world"`, or `"level"`, which specifies the type of object it is, and the other keys that can be used in it.
 
-All objects (including [[Projectiles]], [[Effects]], and Images) also must have the key `id`.
+All objects (including [[Projectiles]], [[Effects]], [[Levels]], and Images) also must have the key `id`.
 
 For towers, enemies, instants, obstacles, worlds, and levels, the value should correspond to an entry in a `.lang` file specifying the display name of the object. Duplicate IDs can result in incorrect display names. It is recommended that the mod name and/or some other unique identifier be used in the ID to ensure uniqueness.
 
