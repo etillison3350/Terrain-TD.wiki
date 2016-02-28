@@ -2,9 +2,11 @@ In addition to being open source, Terrain TD has a modding system to enable the 
 
 Objects are created in `.proto` files (short for prototype). Each file contains a JSON array of objects. Each game object itself is a JSON object, which must contain the key `"type"`, which must correspond to one of the five strings `"tower"`, `"enemy"`, `"instant"`, `"obstacle"`, `"world"`, or `"level"`, which specifies the type of object it is, and the other keys that can be used in it.
 
-All objects also must have the key `id`. The value should correspond to an entry in a `.lang` file specifying the display name of the object.
+All objects (including [[Projectiles]], [[Effects]], and Images) also must have the key `id`.
 
-*Note*: Duplicate IDs can result in incorrect display names. It is recommended that the mod name and/or some other unique identifier be used in the ID to ensure uniqueness.
+For towers, enemies, instants, obstacles, worlds, and levels, the value should correspond to an entry in a `.lang` file specifying the display name of the object. Duplicate IDs can result in incorrect display names. It is recommended that the mod name and/or some other unique identifier be used in the ID to ensure uniqueness.
+
+Projectiles and effects only use the `id` field for upgrades. Projectile and effect IDs do not have to be unique, although it is recommended that they are different from all other projectiles or effects in its parent object (i.e. a tower, enemy, or instant for projectiles, or a projectile for an effect). Projectiles or effects with the same ID within the same parent will be upgraded at the same time. Multiple projectiles created using the `count` field will _always_ have the same ID.
 
 *Note*: JSON used is, for the most part, standard JSON. A notable exception is that only quotes `"` and backslashes `\` can be escaped, and any other escaped character behaves as if it was not escaped (i.e. `\n`, `\t`, etc. represent `n`, `t`, etc.).
 
