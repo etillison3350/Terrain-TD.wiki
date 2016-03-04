@@ -38,6 +38,11 @@ Boolean
 
 Whether or not this tower's collision box can cover multiple elevations.
 
+###`range`
+Decimal
+
+The range in which the tower can detect enemies.
+
 ###`rotate`
 Boolean
 
@@ -94,6 +99,11 @@ The amount of damage that is done to the player if this enemy reaches the goal.
 Integer
 
 The amount of money that is given to the player when this enemy is destroyed.
+
+###`range`
+Decimal
+
+The range in which the enemy can detect other enemies.
 
 ###`health-bar`
 Object
