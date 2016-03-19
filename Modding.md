@@ -29,9 +29,11 @@ or as an object:
     {"width": width, "height": height}
 
 ###`terrain`
-Array
+Array or Object
 
-A list of [[Terrain]] types that this tower can be placed on.
+A list of [[Terrain]] types that this tower can be placed on. The convenience terrain names `"all"`, `"land"`, and `"water"` can also be used.
+
+Alternatively, can be expressed as an objects, with terrain name keys and boolean values.
 
 ###`on-hill`
 Boolean
